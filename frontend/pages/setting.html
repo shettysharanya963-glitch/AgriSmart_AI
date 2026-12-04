@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Settings | AgriSmart AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7f2;
+            color: #222;
+        }
+
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+            width: 100%;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 260px;
+            min-width: 260px;
+            background: #145638;
+            color: white;
+            padding: 25px 15px;
+        }
+
+        .sidebar h2 {
+            margin-bottom: 30px;
+            font-size: 24px;
+        }
+
+        .sidebar nav {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .sidebar nav a {
+            display: block;
+            padding: 12px;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        .sidebar nav a:hover,
+        .sidebar nav a.active {
+            background: #218c55;
+        }
+
+        /* MAIN CONTENT */
+
+        .main-content {
+            flex: 1;
+            min-width: 0;
+            padding: 35px;
+            background: #f4f7f2;
+            display: block;
+        }
+
+        .settings-container {
+            max-width: 850px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .settings-container h1 {
+            font-size: 30px;
+            margin-bottom: 10px;
+            color: #145638;
+        }
+
+        .page-description {
+            margin-bottom: 25px;
+            color: #555;
+        }
+
+        /* SETTINGS CARDS */
+
+        .settings-card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 22px;
+            border-radius: 12px;
+            border: 1px solid #e1e8e1;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+        }
+
+        .settings-card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: #145638;
+        }
+
+        .settings-card p {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        /* LANGUAGE SELECT */
+
+        .settings-card select {
+            display: block;
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 15px;
+            margin-bottom: 15px;
+            background: white;
+        }
+
+        /* BUTTONS */
+
+        .settings-card button {
+            padding: 12px 22px;
+            border: none;
+            border-radius: 7px;
+            background: #218838;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .settings-card button:hover {
+            background: #176b2c;
+        }
+
+        .danger-button {
+            background: #dc3545 !important;
+        }
+
+        .danger-button:hover {
+            background: #b02a37 !important;
+        }
+
+        #settingsMessage {
+            margin-top: 15px;
+            font-weight: bold;
+            color: #145638;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 700px) {
+            .dashboard-container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                min-width: 100%;
+            }
+
+            .main-content {
+                padding: 20px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <h2>🌱 AgriSmart AI</h2>
+
+            <nav>
+                <a href="/">🏠 Home</a>
+
+                <a href="/pages/crop.html">
+                    🌾 Crop Planning
+                </a>
+
+                <a href="/pages/costs.html">
+                    💰 Farming Costs
+                </a>
+
+                <a href="/pages/weather.html">
+                    🌦 Weather & Risk
+                </a>
+
+                <a href="/pages/market.html">
+                    📊 Market Prices
+                </a>
+
+                <a href="/pages/profit.html">
+                    📈 Profit Estimator
+                </a>
+
+                <a href="/pages/chatbot.html">
+                    🤖 AI Assistant
+                </a>
+
+                <a href="/pages/farm.html">
+                    🚜 My Farm
+                </a>
+
+                <a href="/pages/language.html">
+                    🌐 Language
+                </a>
+
+                <a href="/pages/setting.html" class="active">
+                    ⚙️ Settings
+                </a>
+            </nav>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <div class="settings-container">
+
+                <h1>⚙️ Settings</h1>
+
+                <p class="page-description">
+                    Manage your AgriSmart AI application preferences.
+                </p>
+
+
+                <!-- LANGUAGE SETTINGS -->
+
+                <div class="settings-card">
+
+                    <h3>🌐 Language Settings</h3>
+
+                    <p>
+                        Choose your preferred application language.
+                    </p>
+
+                    <select id="languageSelect">
+
+                        <option value="en">English</option>
+
+                        <option value="kn">ಕನ್ನಡ (Kannada)</option>
+
+                        <option value="hi">हिन्दी (Hindi)</option>
+
+                        <option value="ml">മലയാളം (Malayalam)</option>
+
+                        <option value="te">తెలుగు (Telugu)</option>
+
+                        <option value="ta">தமிழ் (Tamil)</option>
+
+                        <option value="tcy">ತುಳು (Tulu)</option>
+
+                    </select>
+
+                    <button type="button" onclick="saveLanguage()">
+                        Save Language
+                    </button>
+
+                </div>
+
+
+                <!-- FARM DATA SETTINGS -->
+
+                <div class="settings-card">
+
+                    <h3>🚜 Farm Data</h3>
+
+                    <p>
+                        Your farm details are saved in this browser.
+                        You can reset them if you want to enter new details.
+                    </p>
+
+                    <button
+                        type="button"
+                        class="danger-button"
+                        onclick="resetFarmData()">
+
+                        Reset Farm Details
+
+                    </button>
+
+                </div>
+
+
+                <!-- ABOUT -->
+
+                <div class="settings-card">
+
+                    <h3>🌱 About AgriSmart AI</h3>
+
+                    <p>
+                        AgriSmart AI is a small-farm planning and market
+                        assistant designed to help farmers with:
+                    </p>
+
+                    <p>
+                        🌾 Crop Planning<br>
+                        💰 Farming Cost Estimation<br>
+                        🌦 Weather Information<br>
+                        📊 Market Prices<br>
+                        📈 Profit Estimation<br>
+                        🤖 Farming Assistant
+                    </p>
+
+                    <p>
+                        <strong>Version:</strong> 1.0
+                    </p>
+
+                </div>
+
+
+                <p id="settingsMessage"></p>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- LANGUAGE SCRIPT -->
+
+    <script src="/static/js/language.js"></script>
+
+    <script>
+
+        // Load saved language
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const savedLanguage =
+                localStorage.getItem("agriLanguage") || "en";
+
+            document.getElementById("languageSelect").value =
+                savedLanguage;
+
+        });
+
+
+        // Save language
+
+        function saveLanguage() {
+
+            const language =
+                document.getElementById("languageSelect").value;
+
+            localStorage.setItem("agriLanguage", language);
+
+            document.getElementById("settingsMessage").textContent =
+                "Language preference saved successfully!";
+
+            setTimeout(function () {
+
+                window.location.href = "/";
+
+            }, 1000);
+
+        }
+
+
+        // Reset farm details
+
+        function resetFarmData() {
+
+            const confirmation = confirm(
+                "Are you sure you want to delete your saved farm details?"
+            );
+
+            if (confirmation) {
+
+                localStorage.removeItem("agriFarmDetails");
+
+                document.getElementById("settingsMessage").textContent =
+                    "Your farm details have been reset successfully!";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>

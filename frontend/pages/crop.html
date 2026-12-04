@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Crop Planning | AgriSmart AI</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">🌱 AgriSmart AI</div>
+
+        <p class="menu-heading">MAIN MENU</p>
+
+        <nav class="sidebar-menu">
+
+            <a href="/" class="menu-item">🏠 <span data-i18n="home">Home</span></a>
+
+            <a href="/pages/crop.html" class="menu-item active">🌾 <span data-i18n="crop">Crop Planning</span></a>
+
+            <a href="/pages/costs.html" class="menu-item">💰 <span data-i18n="cost">Cost Estimator</span></a>
+
+            <a href="/pages/weather.html" class="menu-item">🌦️ <span data-i18n="weather">Weather & Risk</span></a>
+
+            <a href="/pages/market.html" class="menu-item">📊 <span data-i18n="market">Market Prices</span></a>
+
+            <a href="/pages/profit.html" class="menu-item">📈 <span data-i18n="profit">Profit Estimator</span></a>
+
+            <a href="/pages/chatbot.html" class="menu-item">🤖 <span data-i18n="assistant">AI Farming Assistant</span></a>
+
+            <a href="/pages/farm.html" class="menu-item">👨‍🌾 <span data-i18n="farm">My Farm</span></a>
+
+        </nav>
+
+        <p class="menu-heading">PREFERENCES</p>
+
+        <nav class="sidebar-menu">
+
+            <a href="/pages/language.html" class="menu-item">🌐 <span data-i18n="language">Language Selection</span></a>
+
+            <a href="/pages/setting.html" class="menu-item">⚙️ <span data-i18n="settings">Settings</span></a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            🌱 Smart Farming, Better Future
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <h2 data-i18n="crop">Crop Planning</h2>
+                <p>Find suitable crops for your farm.</p>
+            </div>
+
+            <a href="/pages/language.html" class="language-button">
+                🌐 Choose Language
+            </a>
+
+        </header>
+
+
+        <!-- INTRODUCTION -->
+
+        <section class="info-section">
+
+            <h2>🌾 Smart Crop Recommendation</h2>
+
+            <p>
+                Enter your farm details to discover crops that may
+                be suitable for your soil, season and water availability.
+            </p>
+
+        </section>
+
+
+        <!-- CROP FORM -->
+
+        <section class="info-section" style="margin-top:25px;">
+
+            <form id="cropForm">
+
+                <!-- LOCATION -->
+
+                <div class="form-group">
+
+                    <label for="location">Farm Location</label>
+
+                    <input
+                        type="text"
+                        id="location"
+                        name="location"
+                        list="locationSuggestions"
+                        placeholder="Enter or select your village/town"
+                        autocomplete="off"
+                        required
+                    >
+
+                    <datalist id="locationSuggestions">
+
+                        <option value="Mangaluru">
+                        <option value="Puttur">
+                        <option value="Bantwal">
+                        <option value="Sullia">
+                        <option value="Belthangady">
+                        <option value="Moodbidri">
+                        <option value="Udupi">
+                        <option value="Karkala">
+                        <option value="Kundapura">
+                        <option value="Kasaragod">
+                        <option value="Bengaluru">
+                        <option value="Mysuru">
+                        <option value="Shivamogga">
+                        <option value="Chikkamagaluru">
+                        <option value="Hassan">
+
+                    </datalist>
+
+                    <small>
+                        You can also enter your own village or town.
+                    </small>
+
+                </div>
+
+
+                <!-- SOIL -->
+
+                <div class="form-group">
+
+                    <label for="soil">Soil Type</label>
+
+                    <select id="soil" name="soil" required>
+
+                        <option value="">Select soil type</option>
+
+                        <option value="red">Red Soil</option>
+
+                        <option value="black">Black Soil</option>
+
+                        <option value="alluvial">Alluvial Soil</option>
+
+                        <option value="laterite">Laterite Soil</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- SEASON -->
+
+                <div class="form-group">
+
+                    <label for="season">Growing Season</label>
+
+                    <select id="season" name="season" required>
+
+                        <option value="">Select season</option>
+
+                        <option value="kharif">Kharif</option>
+
+                        <option value="rabi">Rabi</option>
+
+                        <option value="summer">Summer</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- LAND SIZE -->
+
+                <div class="form-group">
+
+                    <label for="land_size">Land Size (Acres)</label>
+
+                    <input
+                        type="number"
+                        id="land_size"
+                        name="land_size"
+                        min="0.1"
+                        step="0.1"
+                        placeholder="Example: 2"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- WATER -->
+
+                <div class="form-group">
+
+                    <label for="water">Water Availability</label>
+
+                    <select id="water" name="water" required>
+
+                        <option value="">Select water availability</option>
+
+                        <option value="low">Low</option>
+
+                        <option value="medium">Medium</option>
+
+                        <option value="high">High</option>
+
+                    </select>
+
+                </div>
+
+
+                <button type="submit" class="primary-button">
+
+                    Get Crop Recommendations →
+
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- RESULTS -->
+
+        <section
+            id="cropResults"
+            class="info-section"
+            style="margin-top:25px; display:none;">
+
+            <h2>Recommended Crops</h2>
+
+            <div id="cropOutput"></div>
+
+        </section>
+
+
+        <footer>
+            © 2026 AgriSmart AI | Smart Farming Assistant
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="/static/js/language.js"></script>
+
+<script src="/static/js/script.js"></script>
+
+<script src="/static/js/crop.js"></script>
+
+</body>
+</html>

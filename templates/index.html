@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AgriSmart AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+
+        <h1>🌱 AgriSmart AI</h1>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="#features">Features</a>
+            <a href="#crop-recommendation">Crop Recommendation</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <!-- LANGUAGE SELECTION -->
+        <div class="language-box">
+
+            <label for="languageSelect">🌐 Language:</label>
+
+            <select id="languageSelect">
+                <option value="en">English</option>
+                <option value="kn">ಕನ್ನಡ (Kannada)</option>
+                <option value="tcy">ತುಳು (Tulu)</option>
+                <option value="hi">हिन्दी (Hindi)</option>
+                <option value="ml">മലയാളം (Malayalam)</option>
+                <option value="te">తెలుగు (Telugu)</option>
+                <option value="ta">தமிழ் (Tamil)</option>
+            </select>
+
+        </div>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+           <h2 data-i18n="welcome">Welcome to AgriSmart AI</h2>
+
+           <h3 data-i18n="tagline">Your Smart Farming Assistant</h3>
+
+            <p>
+                Helping farmers make smarter farming decisions
+                using Artificial Intelligence.
+            </p>
+
+            <p>
+                Discover suitable crops, monitor weather,
+                plan farming activities and explore market prices.
+            </p>
+
+            <a href="#features" class="btn">Explore Features</a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES SECTION -->
+    <section id="features">
+           <h2 data-i18n="features">Our Smart Farming Features</h2>
+
+        <div class="feature-container">
+
+            <div class="card">
+                <h3>🌾 Crop Recommendation</h3>
+                <p>Find suitable crops for your farmland.</p>
+            </div>
+
+            <div class="card">
+                <h3>🌦️ Weather Updates</h3>
+                <p>Understand weather conditions and risks.</p>
+            </div>
+
+            <div class="card">
+                <h3>📅 Farming Planner</h3>
+                <p>Plan your farming activities.</p>
+            </div>
+
+            <div class="card">
+                <h3>📊 Market Prices</h3>
+                <p>Compare available agricultural market prices.</p>
+            </div>
+
+            <div class="card">
+                <h3>🤖 AI Farming Assistant</h3>
+                <p>Get farming guidance in your preferred language.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CROP RECOMMENDATION -->
+    <section id="crop-recommendation">
+
+        <h2>🌾 Find the Best Crop for Your Farm</h2>
+
+        <p>Enter your farm details to get crop suggestions.</p>
+
+        <form id="cropForm">
+
+            <label for="soil">Select Soil Type:</label>
+
+            <select id="soil" name="soil" required>
+
+                <option value="">Choose soil type</option>
+                <option value="red">Red Soil</option>
+                <option value="black">Black Soil</option>
+                <option value="alluvial">Alluvial Soil</option>
+                <option value="laterite">Laterite Soil</option>
+
+            </select>
+
+
+            <label for="season">Select Season:</label>
+
+            <select id="season" name="season" required>
+
+                <option value="">Choose season</option>
+                <option value="kharif">Kharif</option>
+                <option value="rabi">Rabi</option>
+                <option value="summer">Summer</option>
+
+            </select>
+
+
+            <label for="land_size">Land Size (in acres):</label>
+
+            <input
+                type="number"
+                id="land_size"
+                name="land_size"
+                min="0.1"
+                step="0.1"
+                placeholder="Example: 2"
+                required
+            >
+
+            <button type="submit">
+                Get Crop Recommendations
+            </button>
+
+        </form>
+
+        <div id="cropResult"></div>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+
+        <h2>Grow Smarter. Farm Better. Earn Better.</h2>
+
+        <p>
+            AgriSmart AI supports farmers with intelligent,
+            understandable and practical farming information.
+        </p>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>AgriSmart AI | Techsiege 2026</p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>

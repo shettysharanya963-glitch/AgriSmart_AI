@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Farm | AgriSmart AI</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <style>
+        .farm-container {
+            max-width: 900px;
+            margin: 30px auto;
+        }
+
+        .farm-card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        .farm-card h2 {
+            color: #174d32;
+            margin-bottom: 20px;
+        }
+
+        .farm-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            color: #31523a;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 12px;
+            border: 1px solid #d5e1d5;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #246b45;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .save-button {
+            background: #246b45;
+            color: white;
+            padding: 13px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .save-button:hover {
+            background: #174d32;
+        }
+
+        .saved-message {
+            margin-top: 18px;
+            color: #246b45;
+            font-weight: 600;
+        }
+
+        .saved-details {
+            margin-top: 25px;
+            padding: 20px;
+            background: #f1f7f0;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .saved-details p {
+            margin: 10px 0;
+            color: #31523a;
+        }
+
+        @media(max-width: 600px) {
+            .farm-form {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: auto;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">🌱 AgriSmart AI</div>
+
+        <p class="menu-heading" data-i18n="main_menu">MAIN MENU</p>
+
+        <nav class="sidebar-menu">
+
+            <a href="/" class="menu-item">
+                🏠 <span data-i18n="home">Home</span>
+            </a>
+
+            <a href="/pages/crop.html" class="menu-item">
+                🌾 <span data-i18n="crop">Crop Planning</span>
+            </a>
+
+            <a href="/pages/costs.html" class="menu-item">
+                💰 <span data-i18n="cost">Cost Estimator</span>
+            </a>
+
+            <a href="/pages/weather.html" class="menu-item">
+                🌦️ <span data-i18n="weather">Weather & Risk</span>
+            </a>
+
+            <a href="/pages/market.html" class="menu-item">
+                📊 <span data-i18n="market">Market Prices</span>
+            </a>
+
+            <a href="/pages/profit.html" class="menu-item">
+                📈 <span data-i18n="profit">Profit Estimator</span>
+            </a>
+
+            <a href="/pages/chatbot.html" class="menu-item">
+                🤖 <span data-i18n="assistant">AI Farming Assistant</span>
+            </a>
+
+            <a href="/pages/farm.html" class="menu-item active">
+                👨‍🌾 <span data-i18n="farm">My Farm</span>
+            </a>
+
+        </nav>
+
+        <p class="menu-heading" data-i18n="preferences">PREFERENCES</p>
+
+        <nav class="sidebar-menu">
+
+            <a href="/pages/language.html" class="menu-item">
+                🌐 <span data-i18n="language">Language Selection</span>
+            </a>
+
+            <a href="/pages/setting.html" class="menu-item">
+                ⚙️ <span data-i18n="settings">Settings</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <p data-i18n="footer_text">🌱 Smart Farming, Better Future</p>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <h2 id="pageTitle">👨‍🌾 My Farm</h2>
+                <p id="pageSubtitle">Your farm information</p>
+            </div>
+
+            <a href="/pages/language.html" class="language-button">
+                🌐 <span data-i18n="language">Language Selection</span>
+            </a>
+
+        </header>
+
+
+        <!-- FARM FORM -->
+
+        <section class="farm-container">
+
+            <div class="farm-card">
+
+                <h2 id="formTitle">🌱 Enter Your Farm Details</h2>
+
+                <form id="farmForm" class="farm-form">
+
+                    <div class="form-group">
+
+                        <label id="nameLabel" for="farmerName">
+                            Farmer Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="farmerName"
+                            placeholder="Enter your name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label id="locationLabel" for="location">
+                            Village / Location
+                        </label>
+
+                        <input
+                            type="text"
+                            id="location"
+                            placeholder="Enter your village"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label id="landLabel" for="landSize">
+                            Total Land Size (Acres)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="landSize"
+                            min="0.01"
+                            step="0.01"
+                            placeholder="Example: 2"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label id="soilLabel" for="soil">
+                            Soil Type
+                        </label>
+
+                        <select id="soil" required>
+                            <option value="">Select Soil Type</option>
+                            <option value="Red Soil">Red Soil</option>
+                            <option value="Black Soil">Black Soil</option>
+                            <option value="Clay Soil">Clay Soil</option>
+                            <option value="Sandy Soil">Sandy Soil</option>
+                            <option value="Loamy Soil">Loamy Soil</option>
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label id="waterLabel" for="water">
+                            Water Availability
+                        </label>
+
+                        <select id="water" required>
+                            <option value="">Select Water Availability</option>
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High">High</option>
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label id="cropLabel" for="crop">
+                            Main Crop
+                        </label>
+
+                        <select id="crop" required>
+                            <option value="">Select Main Crop</option>
+                            <option value="Rice">Rice</option>
+                            <option value="Ragi">Ragi</option>
+                            <option value="Groundnut">Groundnut</option>
+                            <option value="Maize">Maize</option>
+                            <option value="Pulses">Pulses</option>
+                            <option value="Other">Other</option>
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group full-width">
+
+                        <button type="submit" class="save-button" id="saveButton">
+                            💾 Save Farm Details
+                        </button>
+
+                    </div>
+
+                </form>
+
+
+                <div id="savedMessage" class="saved-message"></div>
+
+
+                <div id="savedDetails" class="saved-details">
+
+                    <h3 id="savedTitle">✅ Your Saved Farm Details</h3>
+
+                    <div id="detailsOutput"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script src="/static/js/language.js"></script>
+<script src="/static/js/script.js"></script>
+
+
+<script>
+
+    const farmTranslations = {
+
+        en: {
+            title: "My Farm",
+            subtitle: "Your farm information",
+            formTitle: "🌱 Enter Your Farm Details",
+            name: "Farmer Name",
+            namePlaceholder: "Enter your name",
+            location: "Village / Location",
+            locationPlaceholder: "Enter your village",
+            land: "Total Land Size (Acres)",
+            soil: "Soil Type",
+            soilSelect: "Select Soil Type",
+            water: "Water Availability",
+            waterSelect: "Select Water Availability",
+            crop: "Main Crop",
+            cropSelect: "Select Main Crop",
+            save: "💾 Save Farm Details",
+            saved: "Your farm details have been saved successfully!",
+            savedTitle: "✅ Your Saved Farm Details",
+            farmer: "Farmer",
+            acres: "Acres",
+            success: "Please enter valid farm details.",
+            soils: ["Red Soil", "Black Soil", "Clay Soil", "Sandy Soil", "Loamy Soil"],
+            waters: ["Low", "Medium", "High"],
+            crops: ["Rice", "Ragi", "Groundnut", "Maize", "Pulses", "Other"]
+        },
+
+        kn: {
+            title: "ನನ್ನ ಕೃಷಿ ಭೂಮಿ",
+            subtitle: "ನಿಮ್ಮ ಕೃಷಿ ಮಾಹಿತಿಗಳು",
+            formTitle: "🌱 ನಿಮ್ಮ ಕೃಷಿ ವಿವರಗಳನ್ನು ನಮೂದಿಸಿ",
+            name: "ರೈತರ ಹೆಸರು",
+            namePlaceholder: "ನಿಮ್ಮ ಹೆಸರನ್ನು ನಮೂದಿಸಿ",
+            location: "ಗ್ರಾಮ / ಸ್ಥಳ",
+            locationPlaceholder: "ನಿಮ್ಮ ಗ್ರಾಮದ ಹೆಸರನ್ನು ನಮೂದಿಸಿ",
+            land: "ಒಟ್ಟು ಭೂಮಿ (ಎಕರೆ)",
+            soil: "ಮಣ್ಣಿನ ವಿಧ",
+            soilSelect: "ಮಣ್ಣಿನ ವಿಧವನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+            water: "ನೀರಿನ ಲಭ್ಯತೆ",
+            waterSelect: "ನೀರಿನ ಲಭ್ಯತೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+            crop: "ಮುಖ್ಯ ಬೆಳೆ",
+            cropSelect: "ಮುಖ್ಯ ಬೆಳೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+            save: "💾 ಕೃಷಿ ವಿವರಗಳನ್ನು ಉಳಿಸಿ",
+            saved: "ನಿಮ್ಮ ಕೃಷಿ ವಿವರಗಳನ್ನು ಯಶಸ್ವಿಯಾಗಿ ಉಳಿಸಲಾಗಿದೆ!",
+            savedTitle: "✅ ಉಳಿಸಿದ ಕೃಷಿ ವಿವರಗಳು",
+            farmer: "ರೈತರು",
+            acres: "ಎಕರೆ",
+            success: "ದಯವಿಟ್ಟು ಸರಿಯಾದ ಕೃಷಿ ವಿವರಗಳನ್ನು ನಮೂದಿಸಿ.",
+            soils: ["ಕೆಂಪು ಮಣ್ಣು", "ಕಪ್ಪು ಮಣ್ಣು", "ಜೇಡಿ ಮಣ್ಣು", "ಮರಳು ಮಣ್ಣು", "ಲೋಮಿ ಮಣ್ಣು"],
+            waters: ["ಕಡಿಮೆ", "ಮಧ್ಯಮ", "ಹೆಚ್ಚು"],
+            crops: ["ಭತ್ತ", "ರಾಗಿ", "ಕಡಲೆಕಾಯಿ", "ಮೆಕ್ಕೆಜೋಳ", "ದ್ವಿದಳ ಧಾನ್ಯಗಳು", "ಇತರೆ"]
+        },
+
+        hi: {
+            title: "मेरा खेत",
+            subtitle: "आपके खेत की जानकारी",
+            formTitle: "🌱 अपने खेत का विवरण दर्ज करें",
+            name: "किसान का नाम",
+            namePlaceholder: "अपना नाम दर्ज करें",
+            location: "गाँव / स्थान",
+            locationPlaceholder: "अपने गाँव का नाम दर्ज करें",
+            land: "कुल भूमि (एकड़)",
+            soil: "मिट्टी का प्रकार",
+            soilSelect: "मिट्टी चुनें",
+            water: "पानी की उपलब्धता",
+            waterSelect: "पानी की उपलब्धता चुनें",
+            crop: "मुख्य फसल",
+            cropSelect: "मुख्य फसल चुनें",
+            save: "💾 खेत का विवरण सहेजें",
+            saved: "आपके खेत का विवरण सफलतापूर्वक सहेजा गया!",
+            savedTitle: "✅ आपके सहेजे गए खेत का विवरण",
+            farmer: "किसान",
+            acres: "एकड़",
+            success: "कृपया सही खेत का विवरण दर्ज करें।",
+            soils: ["लाल मिट्टी", "काली मिट्टी", "चिकनी मिट्टी", "रेतीली मिट्टी", "दोमट मिट्टी"],
+            waters: ["कम", "मध्यम", "अधिक"],
+            crops: ["धान", "रागी", "मूंगफली", "मक्का", "दालें", "अन्य"]
+        },
+
+        ml: {
+            title: "എന്റെ കൃഷിയിടം",
+            subtitle: "നിങ്ങളുടെ കൃഷി വിവരങ്ങൾ",
+            formTitle: "🌱 നിങ്ങളുടെ കൃഷി വിവരങ്ങൾ നൽകുക",
+            name: "കർഷകന്റെ പേര്",
+            namePlaceholder: "നിങ്ങളുടെ പേര് നൽകുക",
+            location: "ഗ്രാമം / സ്ഥലം",
+            locationPlaceholder: "ഗ്രാമത്തിന്റെ പേര് നൽകുക",
+            land: "ആകെ ഭൂമി (ഏക്കർ)",
+            soil: "മണ്ണിന്റെ തരം",
+            soilSelect: "മണ്ണിന്റെ തരം തിരഞ്ഞെടുക്കുക",
+            water: "ജലലഭ്യത",
+            waterSelect: "ജലലഭ്യത തിരഞ്ഞെടുക്കുക",
+            crop: "പ്രധാന വിള",
+            cropSelect: "പ്രധാന വിള തിരഞ്ഞെടുക്കുക",
+            save: "💾 കൃഷി വിവരങ്ങൾ സംരക്ഷിക്കുക",
+            saved: "കൃഷി വിവരങ്ങൾ വിജയകരമായി സംരക്ഷിച്ചു!",
+            savedTitle: "✅ സംരക്ഷിച്ച കൃഷി വിവരങ്ങൾ",
+            farmer: "കർഷകൻ",
+            acres: "ഏക്കർ",
+            success: "ശരിയായ കൃഷി വിവരങ്ങൾ നൽകുക.",
+            soils: ["ചുവന്ന മണ്ണ്", "കറുത്ത മണ്ണ്", "കളിമണ്ണ്", "മണൽ മണ്ണ്", "ലോമി മണ്ണ്"],
+            waters: ["കുറവ്", "ഇടത്തരം", "കൂടുതൽ"],
+            crops: ["നെല്ല്", "റാഗി", "നിലക്കടല", "ചോളം", "പയർവർഗ്ഗങ്ങൾ", "മറ്റുള്ളവ"]
+        },
+
+        te: {
+            title: "నా వ్యవసాయ క్షేత్రం",
+            subtitle: "మీ వ్యవసాయ సమాచారం",
+            formTitle: "🌱 మీ వ్యవసాయ వివరాలను నమోదు చేయండి",
+            name: "రైతు పేరు",
+            namePlaceholder: "మీ పేరు నమోదు చేయండి",
+            location: "గ్రామం / ప్రదేశం",
+            locationPlaceholder: "మీ గ్రామం పేరు నమోదు చేయండి",
+            land: "మొత్తం భూమి (ఎకరాలు)",
+            soil: "నేల రకం",
+            soilSelect: "నేల రకాన్ని ఎంచుకోండి",
+            water: "నీటి లభ్యత",
+            waterSelect: "నీటి లభ్యతను ఎంచుకోండి",
+            crop: "ప్రధాన పంట",
+            cropSelect: "ప్రధాన పంటను ఎంచుకోండి",
+            save: "💾 వ్యవసాయ వివరాలను సేవ్ చేయండి",
+            saved: "మీ వ్యవసాయ వివరాలు విజయవంతంగా సేవ్ అయ్యాయి!",
+            savedTitle: "✅ సేవ్ చేసిన వ్యవసాయ వివరాలు",
+            farmer: "రైతు",
+            acres: "ఎకరాలు",
+            success: "దయచేసి సరైన వ్యవసాయ వివరాలను నమోదు చేయండి.",
+            soils: ["ఎర్ర నేల", "నల్ల నేల", "బంకమట్టి", "ఇసుక నేల", "లోమీ నేల"],
+            waters: ["తక్కువ", "మధ్యస్థం", "ఎక్కువ"],
+            crops: ["వరి", "రాగి", "వేరుశెనగ", "మొక్కజొన్న", "పప్పుధాన్యాలు", "ఇతర"]
+        },
+
+        ta: {
+            title: "எனது பண்ணை",
+            subtitle: "உங்கள் பண்ணை விவரங்கள்",
+            formTitle: "🌱 உங்கள் பண்ணை விவரங்களை உள்ளிடவும்",
+            name: "விவசாயியின் பெயர்",
+            namePlaceholder: "உங்கள் பெயரை உள்ளிடவும்",
+            location: "கிராமம் / இடம்",
+            locationPlaceholder: "உங்கள் கிராமத்தின் பெயரை உள்ளிடவும்",
+            land: "மொத்த நிலம் (ஏக்கர்)",
+            soil: "மண் வகை",
+            soilSelect: "மண் வகையைத் தேர்ந்தெடுக்கவும்",
+            water: "நீர் கிடைக்கும் அளவு",
+            waterSelect: "நீர் கிடைக்கும் அளவைத் தேர்ந்தெடுக்கவும்",
+            crop: "முக்கிய பயிர்",
+            cropSelect: "முக்கிய பயிரைத் தேர்ந்தெடுக்கவும்",
+            save: "💾 பண்ணை விவரங்களைச் சேமிக்கவும்",
+            saved: "உங்கள் பண்ணை விவரங்கள் வெற்றிகரமாகச் சேமிக்கப்பட்டன!",
+            savedTitle: "✅ சேமிக்கப்பட்ட பண்ணை விவரங்கள்",
+            farmer: "விவசாயி",
+            acres: "ஏக்கர்",
+            success: "சரியான பண்ணை விவரங்களை உள்ளிடவும்.",
+            soils: ["சிவப்பு மண்", "கருப்பு மண்", "களிமண்", "மணல் மண்", "வண்டல் மண்"],
+            waters: ["குறைவு", "நடுத்தரம்", "அதிகம்"],
+            crops: ["நெல்", "கேழ்வரகு", "நிலக்கடலை", "மக்காச்சோளம்", "பருப்பு வகைகள்", "மற்றவை"]
+        },
+
+        tcy: {
+            title: "என்ன பண்ண",
+            subtitle: "இஞ்சின பண்ண தகவல்",
+            formTitle: "🌱 பண்ண விவரೊಲೆ பதிவ் மಲ್ಪುಲೆ",
+            name: "ரைத்தர பெயர்",
+            namePlaceholder: "நிக்குல பெயர பதிவ் மಲ್ಪுಲೆ",
+            location: "ஊர் / இடம்",
+            locationPlaceholder: "நிக்குல ஊரு பெயர பதிவ் மಲ್ಪுಲೆ",
+            land: "மொத்த நிலம் (ஏக்கர்)",
+            soil: "மண்ணின வகை",
+            soilSelect: "மண்ணின வகை தேர்வு மಲ್ಪுಲೆ",
+            water: "தண்ணீர் கிடைக்கும் அளவு",
+            waterSelect: "தண்ணீர் அளவு தேர்வு மಲ್ಪுಲೆ",
+            crop: "முக்கிய பயிர்",
+            cropSelect: "பயிர் தேர்வு மಲ್ಪுಲೆ",
+            save: "💾 பண்ண விவரೊಲೆ சேமிப்பு மಲ್ಪுಲೆ",
+            saved: "பண்ண விவரೊಲೆ சேமிப்பு ஆயின்டு!",
+            savedTitle: "✅ சேமிப்பு மால்தின பண்ண விவரೊಲೆ",
+            farmer: "ரைத்த",
+            acres: "ஏக்கர்",
+            success: "சரியான விவரೊಲೆ பதிவ் மಲ್ಪுಲೆ.",
+            soils: ["சிவப்பு மண்", "கருப்பு மண்", "களிமண்", "மணல் மண்", "லோமி மண்"],
+            waters: ["குறைவு", "நடுத்தரம்", "அதிகம்"],
+            crops: ["அரிசி", "ராகி", "நிலக்கடலை", "மக்காச்சோளம்", "பருப்பு", "மற்றவை"]
+        }
+
+    };
+
+
+    const soilValues = [
+        "Red Soil", "Black Soil", "Clay Soil",
+        "Sandy Soil", "Loamy Soil"
+    ];
+
+    const waterValues = ["Low", "Medium", "High"];
+
+    const cropValues = [
+        "Rice", "Ragi", "Groundnut",
+        "Maize", "Pulses", "Other"
+    ];
+
+
+    function getCurrentLanguage() {
+
+        const language = localStorage.getItem("agriLanguage") || "en";
+
+        return farmTranslations[language] ? language : "en";
+
+    }
+
+
+    function updateSelect(selectId, values, labels, defaultLabel) {
+
+        const select = document.getElementById(selectId);
+        const previousValue = select.value;
+
+        select.innerHTML = "";
+
+        const defaultOption = document.createElement("option");
+        defaultOption.value = "";
+        defaultOption.textContent = defaultLabel;
+
+        select.appendChild(defaultOption);
+
+        values.forEach((value, index) => {
+
+            const option = document.createElement("option");
+
+            option.value = value;
+            option.textContent = labels[index];
+
+            select.appendChild(option);
+
+        });
+
+        select.value = previousValue;
+
+    }
+
+
+    function applyFarmLanguage() {
+
+        const language = getCurrentLanguage();
+        const t = farmTranslations[language];
+
+        document.documentElement.lang = language;
+
+        document.getElementById("pageTitle").textContent = "👨‍🌾 " + t.title;
+        document.getElementById("pageSubtitle").textContent = t.subtitle;
+
+        document.getElementById("formTitle").textContent = t.formTitle;
+
+        document.getElementById("nameLabel").textContent = t.name;
+        document.getElementById("farmerName").placeholder = t.namePlaceholder;
+
+        document.getElementById("locationLabel").textContent = t.location;
+        document.getElementById("location").placeholder = t.locationPlaceholder;
+
+        document.getElementById("landLabel").textContent = t.land;
+
+        document.getElementById("soilLabel").textContent = t.soil;
+        document.getElementById("waterLabel").textContent = t.water;
+        document.getElementById("cropLabel").textContent = t.crop;
+
+        document.getElementById("saveButton").textContent = t.save;
+        document.getElementById("savedTitle").textContent = t.savedTitle;
+
+        updateSelect("soil", soilValues, t.soils, t.soilSelect);
+        updateSelect("water", waterValues, t.waters, t.waterSelect);
+        updateSelect("crop", cropValues, t.crops, t.cropSelect);
+
+        displayFarmDetails();
+
+    }
+
+
+    function displayFarmDetails() {
+
+        const farm = JSON.parse(
+            localStorage.getItem("agriFarmDetails") || "null"
+        );
+
+        if (!farm) {
+            document.getElementById("savedDetails").style.display = "none";
+            return;
+        }
+
+        const t = farmTranslations[getCurrentLanguage()];
+
+        const output = document.getElementById("detailsOutput");
+
+        output.replaceChildren();
+
+        const details = [
+            [t.farmer, farm.name],
+            [t.location, farm.location],
+            [t.land, farm.landSize + " " + t.acres],
+            [t.soil, translateFarmValue("soil", farm.soil)],
+            [t.water, translateFarmValue("water", farm.water)],
+            [t.crop, translateFarmValue("crop", farm.crop)]
+        ];
+
+        details.forEach(([label, value]) => {
+
+            const p = document.createElement("p");
+            const strong = document.createElement("strong");
+
+            strong.textContent = label + ": ";
+
+            p.appendChild(strong);
+            p.appendChild(document.createTextNode(value));
+
+            output.appendChild(p);
+
+        });
+
+        document.getElementById("savedDetails").style.display = "block";
+
+    }
+
+
+    function translateFarmValue(type, value) {
+
+        const t = farmTranslations[getCurrentLanguage()];
+
+        if (type === "soil") {
+            const index = soilValues.indexOf(value);
+            return index >= 0 ? t.soils[index] : value;
+        }
+
+        if (type === "water") {
+            const index = waterValues.indexOf(value);
+            return index >= 0 ? t.waters[index] : value;
+        }
+
+        if (type === "crop") {
+            const index = cropValues.indexOf(value);
+            return index >= 0 ? t.crops[index] : value;
+        }
+
+        return value;
+
+    }
+
+
+    document.getElementById("farmForm").addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const t = farmTranslations[getCurrentLanguage()];
+
+        const farm = {
+
+            name: document.getElementById("farmerName").value.trim(),
+
+            location: document.getElementById("location").value.trim(),
+
+            landSize: document.getElementById("landSize").value,
+
+            soil: document.getElementById("soil").value,
+
+            water: document.getElementById("water").value,
+
+            crop: document.getElementById("crop").value
+
+        };
+
+
+        if (
+            !farm.name ||
+            !farm.location ||
+            !farm.soil ||
+            !farm.water ||
+            !farm.crop ||
+            Number(farm.landSize) <= 0
+        ) {
+
+            alert(t.success);
+            return;
+
+        }
+
+
+        localStorage.setItem(
+            "agriFarmDetails",
+            JSON.stringify(farm)
+        );
+
+
+        document.getElementById("savedMessage").textContent = t.saved;
+
+        displayFarmDetails();
+
+    });
+
+
+    // Apply selected language when page loads
+
+    document.addEventListener("DOMContentLoaded", function() {
+
+        applyFarmLanguage();
+
+    });
+
+</script>
+
+</body>
+</html>

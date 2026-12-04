@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Market Prices | AgriSmart AI</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <style>
+        .form-card {
+            background: white;
+            padding: 25px;
+            margin-top: 25px;
+            border-radius: 13px;
+        }
+
+        .form-card h2 {
+            color: #174d32;
+            margin-bottom: 20px;
+        }
+
+        #marketForm label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        #marketForm input,
+        #marketForm select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            margin-bottom: 12px;
+        }
+
+        .location-help {
+            display: block;
+            color: #718075;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <h2 class="logo">🌱 AgriSmart AI</h2>
+
+            <p class="menu-heading">MAIN MENU</p>
+
+            <nav class="sidebar-menu">
+
+                <a href="/" class="menu-item">🏠 Home</a>
+
+                <a href="/pages/crop.html" class="menu-item">🌾 Crop Planning</a>
+
+                <a href="/pages/costs.html" class="menu-item">💰 Cost Estimator</a>
+
+                <a href="/pages/weather.html" class="menu-item">🌦️ Weather & Risk</a>
+
+                <a href="/pages/market.html" class="menu-item active">📊 Market Prices</a>
+
+                <a href="/pages/profit.html" class="menu-item">📈 Profit Estimator</a>
+
+                <a href="/pages/chatbot.html" class="menu-item">🤖 AI Assistant</a>
+
+                <a href="/pages/farm.html" class="menu-item">👨‍🌾 My Farm</a>
+
+            </nav>
+
+            <p class="menu-heading">PREFERENCES</p>
+
+            <nav class="sidebar-menu">
+
+                <a href="/pages/language.html" class="menu-item">🌐 Language Selection</a>
+
+                <a href="/pages/setting.html" class="menu-item">⚙️ Settings</a>
+
+            </nav>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div>
+                    <h2>Market Prices</h2>
+                    <p>Compare crop prices across different markets.</p>
+                </div>
+
+                <a href="/pages/language.html" class="language-button">
+                    🌐 Choose Language
+                </a>
+
+            </header>
+
+
+            <!-- INTRODUCTION -->
+
+            <section class="welcome-section">
+
+                <h1>📊 Check Crop Market Prices</h1>
+
+                <p>
+                    Compare demonstration crop prices from different
+                    markets to understand where you may get a better price.
+                </p>
+
+            </section>
+
+
+            <!-- MARKET FORM -->
+
+            <section class="form-card">
+
+                <h2>🌾 Enter Crop Details</h2>
+
+                <form id="marketForm">
+
+                    <label for="crop">Select Crop</label>
+
+                    <select id="crop" name="crop" required>
+
+                        <option value="">Choose Crop</option>
+
+                        <option value="rice">Rice</option>
+
+                        <option value="ragi">Ragi</option>
+
+                        <option value="groundnut">Groundnut</option>
+
+                        <option value="maize">Maize</option>
+
+                        <option value="pulses">Pulses</option>
+
+                    </select>
+
+
+                    <label for="location">Enter Location</label>
+
+                    <input
+                        type="text"
+                        id="location"
+                        name="location"
+                        list="locationSuggestions"
+                        placeholder="Enter or select your location"
+                        autocomplete="off"
+                        required
+                    >
+
+                    <!-- LOCATION SUGGESTIONS -->
+
+                    <datalist id="locationSuggestions">
+
+                        <option value="Mangaluru">
+                        <option value="Puttur">
+                        <option value="Bantwal">
+                        <option value="Sullia">
+                        <option value="Belthangady">
+                        <option value="Moodbidri">
+                        <option value="Udupi">
+                        <option value="Karkala">
+                        <option value="Kundapura">
+                        <option value="Kasaragod">
+                        <option value="Bengaluru">
+                        <option value="Mysuru">
+                        <option value="Shivamogga">
+                        <option value="Chikkamagaluru">
+                        <option value="Hassan">
+
+                    </datalist>
+
+                    <small class="location-help">
+                        Select a suggested location or enter another location.
+                    </small>
+
+
+                    <br><br>
+
+                    <button type="submit" class="primary-button">
+
+                        📊 Check Market Prices →
+
+                    </button>
+
+                </form>
+
+            </section>
+
+
+            <!-- RESULTS -->
+
+            <section
+                class="form-card"
+                id="marketResults"
+                style="display: none;">
+
+                <h2>📈 Market Price Results</h2>
+
+                <div id="marketOutput"></div>
+
+            </section>
+
+
+            <footer>
+                © 2026 AgriSmart AI | Smart Farming Assistant
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="/static/js/language.js"></script>
+
+    <script src="/static/js/script.js"></script>
+
+    <script src="/static/js/market.js"></script>
+
+</body>
+
+</html>

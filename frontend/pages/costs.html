@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farm Input Cost Estimator | AgriSmart AI</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                🌱 AgriSmart AI
+            </div>
+
+            <nav>
+                <a href="/" class="menu-item">🏠 Dashboard</a>
+                <a href="/pages/farm.html" class="menu-item">🚜 My Farm</a>
+                <a href="/pages/crop.html" class="menu-item">🌾 Crop Planning</a>
+                <a href="/pages/costs.html" class="menu-item active">💰 Cost Estimator</a>
+                <a href="/pages/weather.html" class="menu-item">🌦️ Weather</a>
+                <a href="/pages/market.html" class="menu-item">📊 Market Prices</a>
+                <a href="/pages/profit.html" class="menu-item">📈 Profit Estimator</a>
+                <a href="/pages/chatbot.html" class="menu-item">🤖 AI Assistant</a>
+                <a href="/pages/language.html" class="menu-item">🌐 Language</a>
+                <a href="/pages/setting.html" class="menu-item">⚙️ Settings</a>
+            </nav>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <h2>Farm Input Cost Estimator</h2>
+                <span>🌱 AgriSmart AI</span>
+            </header>
+
+
+            <section class="page-content">
+
+                <div class="welcome-section">
+                    <h1>Estimate Your Farming Costs 💰</h1>
+
+                    <p>
+                        Enter your crop and land details to estimate
+                        the expenses required for farming.
+                    </p>
+                </div>
+
+
+                <!-- COST FORM -->
+                <div class="form-card">
+
+                    <h2>Enter Farm Details</h2>
+
+                    <form id="costForm">
+
+                        <div class="form-group">
+
+                            <label for="crop">Select Crop</label>
+
+                            <select id="crop" required>
+                                <option value="">Choose a crop</option>
+                                <option value="rice">Rice</option>
+                                <option value="ragi">Ragi</option>
+                                <option value="groundnut">Groundnut</option>
+                                <option value="maize">Maize</option>
+                                <option value="pulses">Pulses</option>
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="land_size">Land Size (Acres)</label>
+
+                            <input
+                                type="number"
+                                id="land_size"
+                                min="0.1"
+                                step="0.1"
+                                placeholder="Example: 2"
+                                required
+                            >
+
+                        </div>
+
+
+                        <button type="submit" class="primary-button">
+                            Calculate Farming Costs
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+                <!-- RESULTS -->
+                <div class="form-card" id="costResults" style="display: none;">
+
+                    <h2>Estimated Farming Expenses</h2>
+
+                    <div id="costOutput"></div>
+
+                </div>
+
+
+                <p class="recommendation-note">
+                    Note: Cost figures are sample estimates for demonstration.
+                    Actual expenses may vary depending on local prices,
+                    crop variety and farming conditions.
+                </p>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <script src="/static/js/language.js"></script>
+    <script src="/static/js/script.js"></script>
+    <script src="/static/js/costs.js"></script>
+
+</body>
+</html>

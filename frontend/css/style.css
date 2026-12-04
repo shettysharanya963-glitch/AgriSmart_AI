@@ -1,0 +1,479 @@
+/* =====================================
+   GLOBAL SETTINGS
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: #f4f7f1;
+    color: #263528;
+}
+
+
+/* =====================================
+   MAIN CONTAINERS
+===================================== */
+
+.app-container,
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+
+/* =====================================
+   SIDEBAR
+===================================== */
+
+.sidebar {
+    width: 255px;
+    min-width: 255px;
+    min-height: 100vh;
+    background: #174d32;
+    color: white;
+    padding: 25px 15px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    padding: 5px 10px 35px;
+}
+
+.sidebar h2 {
+    color: white;
+    font-size: 23px;
+    margin-bottom: 30px;
+}
+
+
+/* SIDEBAR MENU HEADING */
+
+.menu-heading {
+    color: #b7d4bd;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.2px;
+    padding: 12px;
+}
+
+
+/* SUPPORT BOTH SIDEBAR MENU STRUCTURES */
+
+.sidebar-menu,
+.sidebar nav {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 7px;
+    width: 100%;
+}
+
+.sidebar nav {
+    margin: 0;
+    padding: 0;
+}
+
+
+/* SIDEBAR LINKS */
+
+.menu-item,
+.sidebar nav a {
+    display: flex !important;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    color: #e5f1e7;
+    text-decoration: none;
+    padding: 13px 12px;
+    border-radius: 9px;
+    font-size: 14px;
+    transition: 0.3s;
+    box-sizing: border-box;
+}
+
+.menu-item:hover,
+.menu-item.active,
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background: #2c7048;
+    color: white;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 20px 10px 5px;
+    font-size: 12px;
+    color: #c3ddc8;
+}
+
+
+/* =====================================
+   MAIN CONTENT
+===================================== */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 30px 40px;
+    display: block;
+    background: #f4f7f1;
+    color: #263528;
+}
+
+
+/* =====================================
+   TOPBAR
+===================================== */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.topbar h2 {
+    font-size: 23px;
+    color: #174d32;
+}
+
+.topbar p {
+    color: #718075;
+    margin-top: 5px;
+    font-size: 14px;
+}
+
+.language-button {
+    background: white;
+    color: #174d32;
+    border: 1px solid #dce7dc;
+    padding: 11px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* =====================================
+   WELCOME SECTION
+===================================== */
+
+.welcome-section {
+    background: linear-gradient(120deg, #dcefdc, #b8dfbd);
+    border-radius: 18px;
+    padding: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    min-height: 260px;
+}
+
+.welcome-text {
+    max-width: 650px;
+}
+
+.welcome-text h1 {
+    font-size: 34px;
+    color: #174d32;
+    margin-bottom: 15px;
+}
+
+.welcome-text p {
+    color: #405d46;
+    line-height: 1.8;
+    margin-bottom: 25px;
+    font-size: 15px;
+}
+
+.primary-button {
+    display: inline-block;
+    background: #1c6139;
+    color: white;
+    padding: 13px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+}
+
+.primary-button:hover {
+    background: #10472a;
+}
+
+.welcome-image {
+    font-size: 100px;
+}
+
+
+/* =====================================
+   FEATURE CARDS
+===================================== */
+
+.section {
+    margin-top: 38px;
+}
+
+.section h2,
+.info-section h2 {
+    color: #174d32;
+    margin-bottom: 22px;
+    font-size: 22px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.feature-card {
+    background: white;
+    padding: 25px;
+    border-radius: 13px;
+    text-decoration: none;
+    color: inherit;
+    border: 1px solid #e7eee5;
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 22px rgba(35, 85, 48, 0.1);
+}
+
+.card-icon {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.feature-card h3 {
+    color: #205b36;
+    font-size: 17px;
+    margin-bottom: 9px;
+}
+
+.feature-card p {
+    color: #778078;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* =====================================
+   ABOUT SECTION
+===================================== */
+
+.info-section {
+    background: white;
+    padding: 28px;
+    margin-top: 35px;
+    border-radius: 13px;
+    border: 1px solid #e7eee5;
+}
+
+.info-section p {
+    color: #657168;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+
+/* =====================================
+   FOOTER
+===================================== */
+
+footer {
+    text-align: center;
+    padding: 30px 10px 10px;
+    color: #89958a;
+    font-size: 12px;
+}
+
+
+/* =====================================
+   FORMS
+===================================== */
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    color: #205b36;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 9px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dce7dc;
+    border-radius: 8px;
+    background: white;
+    color: #263528;
+    font-size: 14px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #2c7048;
+    box-shadow: 0 0 0 3px rgba(44, 112, 72, 0.1);
+}
+
+#cropForm .primary-button {
+    border: none;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+#cropOutput {
+    line-height: 1.9;
+}
+
+#cropOutput h3 {
+    color: #205b36;
+    margin: 15px 0 8px;
+}
+
+
+/* =====================================
+   SETTINGS PAGE
+===================================== */
+
+.settings-container {
+    padding: 25px;
+    color: #263528;
+}
+
+.settings-card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    border: 1px solid #e7eee5;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    max-width: 700px;
+}
+
+.settings-card h3 {
+    color: #205b36;
+    margin-bottom: 15px;
+}
+
+.settings-card p {
+    color: #657168;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.settings-card select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    background: white;
+}
+
+.settings-card button {
+    padding: 11px 20px;
+    border: none;
+    border-radius: 7px;
+    background: #218838;
+    color: white;
+    cursor: pointer;
+}
+
+.settings-card button:hover {
+    background: #176b2c;
+}
+
+.danger-button {
+    background: #dc3545 !important;
+}
+
+.danger-button:hover {
+    background: #b02a37 !important;
+}
+
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 1000px) {
+
+    .feature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .main-content {
+        padding: 25px;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .app-container,
+    .dashboard-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 100%;
+        min-height: auto;
+    }
+
+    .sidebar-footer {
+        display: none;
+    }
+
+    .welcome-section {
+        padding: 25px;
+    }
+
+    .welcome-text h1 {
+        font-size: 26px;
+    }
+
+    .welcome-image {
+        display: none;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+
+}

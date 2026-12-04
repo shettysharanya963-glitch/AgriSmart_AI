@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Weather Forecast | AgriSmart AI</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <style>
+        .form-card {
+            background: white;
+            padding: 25px;
+            margin-top: 25px;
+            border-radius: 13px;
+            border: 1px solid #e7eee5;
+        }
+
+        .form-card h2 {
+            color: #174d32;
+            margin-bottom: 20px;
+        }
+
+        .location-help {
+            display: block;
+            margin-top: 8px;
+            color: #718075;
+            font-size: 13px;
+        }
+
+        #weatherResults h2 {
+            margin-top: 25px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <h2 class="logo">🌱 AgriSmart AI</h2>
+
+            <nav class="sidebar-menu">
+
+                <a href="/" class="menu-item">🏠 Home</a>
+
+                <a href="/pages/crop.html" class="menu-item">🌾 Crop Planning</a>
+
+                <a href="/pages/costs.html" class="menu-item">💰 Cost Estimator</a>
+
+                <a href="/pages/weather.html" class="menu-item active">🌦️ Weather</a>
+
+                <a href="/pages/market.html" class="menu-item">📊 Market Prices</a>
+
+                <a href="/pages/profit.html" class="menu-item">📈 Profit Estimator</a>
+
+                <a href="/pages/chatbot.html" class="menu-item">🤖 AI Assistant</a>
+
+                <a href="/pages/farm.html" class="menu-item">👨‍🌾 My Farm</a>
+
+            </nav>
+
+            <p class="menu-heading">PREFERENCES</p>
+
+            <nav class="sidebar-menu">
+
+                <a href="/pages/language.html" class="menu-item">🌐 Language</a>
+
+                <a href="/pages/setting.html" class="menu-item">⚙️ Settings</a>
+
+            </nav>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div>
+                    <h2>Weather Forecast</h2>
+                    <p>Weather information for your farming location.</p>
+                </div>
+
+                <a href="/pages/language.html" class="language-button">
+                    🌐 Choose Language
+                </a>
+
+            </header>
+
+
+            <!-- INTRODUCTION -->
+
+            <section class="welcome-section">
+
+                <div class="welcome-text">
+
+                    <h1>🌦️ Weather Information</h1>
+
+                    <p>
+                        Check current weather and a 7-day forecast
+                        to plan your farming activities.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- LOCATION FORM -->
+
+            <section class="form-card">
+
+                <h2>📍 Enter Your Location</h2>
+
+                <form id="weatherForm">
+
+                    <div class="form-group">
+
+                        <label for="location">
+                            Village / City Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="location"
+                            name="location"
+                            list="locationSuggestions"
+                            placeholder="Enter or select your village"
+                            autocomplete="off"
+                            required
+                        >
+
+                        <!-- LOCATION SUGGESTIONS -->
+
+                        <datalist id="locationSuggestions">
+
+                            <option value="Mangaluru">
+                            <option value="Puttur">
+                            <option value="Bantwal">
+                            <option value="Sullia">
+                            <option value="Belthangady">
+                            <option value="Moodbidri">
+                            <option value="Udupi">
+                            <option value="Karkala">
+                            <option value="Kundapura">
+                            <option value="Kasaragod">
+                            <option value="Bengaluru">
+                            <option value="Mysuru">
+                            <option value="Shivamogga">
+                            <option value="Chikkamagaluru">
+                            <option value="Hassan">
+
+                        </datalist>
+
+                        <small class="location-help">
+                            Select a suggested location or enter your own village or city.
+                        </small>
+
+                    </div>
+
+
+                    <button type="submit" class="primary-button">
+
+                        🌦️ Get Weather Forecast →
+
+                    </button>
+
+                </form>
+
+            </section>
+
+
+            <!-- WEATHER RESULTS -->
+
+            <section
+                class="form-card"
+                id="weatherResults"
+                style="display: none;">
+
+                <h2>🌡️ Current Weather</h2>
+
+                <div id="currentWeather"></div>
+
+
+                <h2>📅 7-Day Weather Forecast</h2>
+
+                <div id="forecastWeather"></div>
+
+
+                <h2>⚠️ Farming Risk Analysis</h2>
+
+                <div id="weatherRisks"></div>
+
+            </section>
+
+
+            <footer>
+                © 2026 AgriSmart AI | Smart Farming Assistant
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="/static/js/language.js"></script>
+
+    <script src="/static/js/script.js"></script>
+
+    <script src="/static/js/weather.js"></script>
+
+</body>
+
+</html>
