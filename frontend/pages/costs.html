@@ -4,132 +4,226 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Farm Input Cost Estimator | AgriSmart AI</title>
+
+    <title>Cost Estimator | AgriSmart AI</title>
+
     <link rel="stylesheet" href="/static/css/style.css">
+
+    <style>
+        .main-content {
+            padding: 30px;
+            flex: 1;
+        }
+
+        .page-header h1 {
+            color: #185c38;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            color: #666;
+        }
+
+        .section-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 25px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        .calculate-button {
+            display: block;
+            margin: 25px auto 0;
+            padding: 14px 30px;
+            background: #218838;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .calculate-button:hover {
+            background: #176b2b;
+        }
+
+        #costResults {
+            display: none;
+        }
+
+        .cost-result-card {
+            background: #f5faf5;
+            padding: 22px;
+            border-radius: 10px;
+            line-height: 1.8;
+        }
+
+        .total-cost {
+            color: #218838;
+            font-size: 24px;
+        }
+
+        .information-note {
+            background: #fff9e8;
+            padding: 15px;
+            border-left: 4px solid #e5b84b;
+            margin-top: 20px;
+            line-height: 1.6;
+        }
+
+        @media(max-width: 700px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
 </head>
 
 <body>
 
-    <div class="app-container">
+<div class="app-container">
 
-        <!-- SIDEBAR -->
-        <aside class="sidebar">
+    <aside class="sidebar">
 
-            <div class="logo">
-                🌱 AgriSmart AI
-            </div>
+        <h2>🌱 AgriSmart AI</h2>
 
-            <nav>
-                <a href="/" class="menu-item">🏠 Dashboard</a>
-                <a href="/pages/farm.html" class="menu-item">🚜 My Farm</a>
-                <a href="/pages/crop.html" class="menu-item">🌾 Crop Planning</a>
-                <a href="/pages/costs.html" class="menu-item active">💰 Cost Estimator</a>
-                <a href="/pages/weather.html" class="menu-item">🌦️ Weather</a>
-                <a href="/pages/market.html" class="menu-item">📊 Market Prices</a>
-                <a href="/pages/profit.html" class="menu-item">📈 Profit Estimator</a>
-                <a href="/pages/chatbot.html" class="menu-item">🤖 AI Assistant</a>
-                <a href="/pages/language.html" class="menu-item">🌐 Language</a>
-                <a href="/pages/setting.html" class="menu-item">⚙️ Settings</a>
-            </nav>
+        <nav class="sidebar-menu">
 
-        </aside>
+            <a href="/" class="menu-item">🏠 Dashboard</a>
+            <a href="/pages/crop.html" class="menu-item">🌾 Crop Planning</a>
+            <a href="/pages/costs.html" class="menu-item active">💰 Cost Estimator</a>
+            <a href="/pages/weather.html" class="menu-item">🌦 Weather</a>
+            <a href="/pages/market.html" class="menu-item">📈 Market Prices</a>
+            <a href="/pages/profit.html" class="menu-item">📊 Profit Estimator</a>
+            <a href="/pages/chatbot.html" class="menu-item">🤖 AI Assistant</a>
+            <a href="/pages/farm.html" class="menu-item">🚜 My Farm</a>
+            <a href="/pages/language.html" class="menu-item">🌐 Language</a>
+            <a href="/pages/setting.html" class="menu-item">⚙ Settings</a>
 
+        </nav>
 
-        <!-- MAIN CONTENT -->
-        <main class="main-content">
+    </aside>
 
-            <header class="topbar">
-                <h2>Farm Input Cost Estimator</h2>
-                <span>🌱 AgriSmart AI</span>
-            </header>
+    <main class="main-content">
 
+        <div class="page-header">
 
-            <section class="page-content">
+            <h1>💰 Farming Cost Estimator</h1>
 
-                <div class="welcome-section">
-                    <h1>Estimate Your Farming Costs 💰</h1>
+            <p>
+                Calculate the estimated expenses involved in cultivating
+                different crops based on your land area.
+            </p>
 
-                    <p>
-                        Enter your crop and land details to estimate
-                        the expenses required for farming.
-                    </p>
-                </div>
+        </div>
 
+        <div class="section-card">
 
-                <!-- COST FORM -->
-                <div class="form-card">
+            <h2>Estimate Your Cultivation Expenses</h2>
 
-                    <h2>Enter Farm Details</h2>
+            <p>
+                Enter your crop and land details to calculate
+                the estimated farming expenses.
+            </p>
 
-                    <form id="costForm">
+            <form id="costForm">
 
-                        <div class="form-group">
+                <div class="form-grid">
 
-                            <label for="crop">Select Crop</label>
+                    <div class="form-group">
 
-                            <select id="crop" required>
-                                <option value="">Choose a crop</option>
-                                <option value="rice">Rice</option>
-                                <option value="ragi">Ragi</option>
-                                <option value="groundnut">Groundnut</option>
-                                <option value="maize">Maize</option>
-                                <option value="pulses">Pulses</option>
-                            </select>
+                        <label for="crop">Select Crop</label>
 
-                        </div>
+                        <select id="crop" required>
 
+                            <option value="">Choose Crop</option>
+                            <option value="rice">Rice</option>
+                            <option value="ragi">Ragi</option>
+                            <option value="groundnut">Groundnut</option>
+                            <option value="maize">Maize</option>
+                            <option value="pulses">Pulses</option>
 
-                        <div class="form-group">
+                        </select>
 
-                            <label for="land_size">Land Size (Acres)</label>
+                    </div>
 
-                            <input
-                                type="number"
-                                id="land_size"
-                                min="0.1"
-                                step="0.1"
-                                placeholder="Example: 2"
-                                required
-                            >
+                    <div class="form-group">
 
-                        </div>
+                        <label for="land_size">Land Area (Acres)</label>
 
+                        <input
+                            type="number"
+                            id="land_size"
+                            min="0.01"
+                            step="any"
+                            placeholder="Enter land area"
+                            required
+                        >
 
-                        <button type="submit" class="primary-button">
-                            Calculate Farming Costs
-                        </button>
-
-                    </form>
+                    </div>
 
                 </div>
 
+                <button type="submit" class="calculate-button">
+                    Calculate Farming Costs
+                </button>
 
-                <!-- RESULTS -->
-                <div class="form-card" id="costResults" style="display: none;">
+            </form>
 
-                    <h2>Estimated Farming Expenses</h2>
+        </div>
 
-                    <div id="costOutput"></div>
+        <div class="section-card" id="costResults">
 
-                </div>
+            <h2>Estimated Cost Breakdown</h2>
 
+            <div id="costOutput"></div>
 
-                <p class="recommendation-note">
-                    Note: Cost figures are sample estimates for demonstration.
-                    Actual expenses may vary depending on local prices,
-                    crop variety and farming conditions.
-                </p>
+        </div>
 
-            </section>
+        <div class="information-note">
 
-        </main>
+            <strong>Note:</strong>
 
-    </div>
+            The displayed results are estimates based on the information
+            entered. Actual cultivation expenses may vary depending on
+            location, season, market prices, weather conditions and
+            farming practices.
 
+        </div>
 
-    <script src="/static/js/language.js"></script>
-    <script src="/static/js/script.js"></script>
-    <script src="/static/js/costs.js"></script>
+    </main>
+
+</div>
+
+<script src="/static/js/language.js"></script>
+<script src="/static/js/script.js"></script>
+<script src="/static/js/costs.js"></script>
 
 </body>
 </html>

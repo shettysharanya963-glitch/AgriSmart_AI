@@ -2,6 +2,7 @@
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -10,66 +11,29 @@
     <link rel="stylesheet" href="/static/css/style.css">
 
     <style>
+
         .main-content {
             padding: 30px;
-        }
-
-        .page-header {
-            margin-bottom: 25px;
+            flex: 1;
         }
 
         .page-header h1 {
             color: #185c38;
-            font-size: 30px;
-            margin-bottom: 8px;
-        }
-
-        .page-header p {
-            color: #666;
-            font-size: 15px;
-        }
-
-        .intro-card {
-            background: linear-gradient(120deg, #e4f4e7, #c6e8cd);
-            padding: 30px;
-            border-radius: 14px;
-            margin-bottom: 30px;
-        }
-
-        .intro-card h2 {
-            color: #185c38;
             margin-bottom: 10px;
-        }
-
-        .intro-card p {
-            color: #344b3b;
-            line-height: 1.7;
         }
 
         .section-card {
             background: white;
-            padding: 28px;
-            border-radius: 14px;
-            margin-bottom: 25px;
-            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
-        }
-
-        .section-title {
-            color: #185c38;
-            font-size: 21px;
-            margin-bottom: 8px;
-        }
-
-        .section-description {
-            color: #777;
-            font-size: 14px;
-            margin-bottom: 25px;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 25px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
         }
 
         .form-grid {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 22px;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
         }
 
         .form-group {
@@ -79,39 +43,27 @@
 
         .form-group label {
             font-weight: 600;
-            margin-bottom: 9px;
-            color: #333;
+            margin-bottom: 8px;
         }
 
         .form-group input,
         .form-group select {
-            width: 100%;
             padding: 13px;
-            border: 1px solid #d5dcd7;
+            border: 1px solid #ccc;
             border-radius: 7px;
             font-size: 15px;
-            background: #fff;
-            box-sizing: border-box;
-        }
-
-        .form-group input:focus,
-        .form-group select:focus {
-            outline: none;
-            border-color: #218838;
-            box-shadow: 0 0 0 2px rgba(33, 136, 56, 0.12);
         }
 
         .calculate-button {
             display: block;
-            margin: 28px auto 0;
-            padding: 14px 35px;
+            margin: 25px auto 0;
+            padding: 14px 30px;
             background: #218838;
             color: white;
             border: none;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: 600;
+            border-radius: 7px;
             cursor: pointer;
+            font-size: 16px;
         }
 
         .calculate-button:hover {
@@ -122,298 +74,201 @@
             display: none;
         }
 
-        .results-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 18px;
-            margin-top: 20px;
-        }
-
-        .result-card {
-            background: #f1f8f2;
-            border: 1px solid #dcebdd;
-            border-radius: 10px;
+        .cost-result-card {
+            background: #f5faf5;
             padding: 22px;
+            border-radius: 10px;
+            line-height: 1.8;
         }
 
-        .result-card h3 {
-            color: #555;
-            font-size: 14px;
-            margin-bottom: 12px;
-        }
-
-        .result-card p {
-            color: #185c38;
-            font-size: 23px;
-            font-weight: 700;
+        .total-cost {
+            color: #218838;
+            font-size: 24px;
         }
 
         .information-note {
             background: #fff9e8;
-            border-left: 4px solid #e5b84b;
             padding: 15px;
-            border-radius: 6px;
-            color: #66552b;
-            font-size: 13px;
+            border-left: 4px solid #e5b84b;
+            margin-top: 20px;
             line-height: 1.6;
-            margin-top: 22px;
         }
 
         @media(max-width: 700px) {
-            .main-content {
-                padding: 18px;
-            }
-
-            .form-grid,
-            .results-grid {
+            .form-grid {
                 grid-template-columns: 1fr;
             }
         }
+
     </style>
 
 </head>
 
 <body>
 
-    <div class="app-container">
+<div class="app-container">
 
-        <!-- SIDEBAR -->
-        <aside class="sidebar">
+    <aside class="sidebar">
 
-            <h2>🌱 AgriSmart AI</h2>
+        <h2>🌱 AgriSmart AI</h2>
 
-            <nav class="sidebar-menu">
+        <nav class="sidebar-menu">
 
-                <a href="/" class="menu-item">🏠 Dashboard</a>
+            <a href="/" class="menu-item">🏠 Dashboard</a>
+            <a href="/pages/crop.html" class="menu-item">🌾 Crop Planning</a>
+            <a href="/pages/costs.html" class="menu-item">💰 Cost Estimator</a>
+            <a href="/pages/weather.html" class="menu-item">🌦 Weather</a>
+            <a href="/pages/market.html" class="menu-item">📈 Market Prices</a>
+            <a href="/pages/profit.html" class="menu-item active">📊 Profit Estimator</a>
+            <a href="/pages/chatbot.html" class="menu-item">🤖 AI Assistant</a>
+            <a href="/pages/farm.html" class="menu-item">🚜 My Farm</a>
+            <a href="/pages/language.html" class="menu-item">🌐 Language</a>
+            <a href="/pages/setting.html" class="menu-item">⚙ Settings</a>
 
-                <a href="/pages/crop.html" class="menu-item">
-                    🌾 Crop Planning
-                </a>
+        </nav>
 
-                <a href="/pages/costs.html" class="menu-item">
-                    💰 Cost Estimator
-                </a>
+    </aside>
 
-                <a href="/pages/weather.html" class="menu-item">
-                    🌦 Weather
-                </a>
+    <main class="main-content">
 
-                <a href="/pages/market.html" class="menu-item">
-                    📈 Market Prices
-                </a>
+        <div class="page-header">
 
-                <a href="/pages/profit.html" class="menu-item active">
-                    📊 Profit Estimator
-                </a>
+            <h1>📊 Farming Profit Estimator</h1>
 
-                <a href="/pages/chatbot.html" class="menu-item">
-                    🤖 AI Assistant
-                </a>
+            <p>
+                Calculate your expected farming income, expenses
+                and profit or loss.
+            </p>
 
-                <a href="/pages/farm.html" class="menu-item">
-                    🚜 My Farm
-                </a>
+        </div>
 
-                <a href="/pages/language.html" class="menu-item">
-                    🌐 Language
-                </a>
+        <div class="section-card">
 
-                <a href="/pages/setting.html" class="menu-item">
-                    ⚙ Settings
-                </a>
+            <h2>Enter Farming Details</h2>
 
-            </nav>
+            <form id="profitForm">
 
-        </aside>
+                <div class="form-grid">
 
+                    <div class="form-group">
 
-        <!-- MAIN CONTENT -->
-        <main class="main-content">
+                        <label for="crop">Select Crop</label>
 
-            <!-- HEADER -->
-            <div class="page-header">
+                        <select id="crop" required>
 
-                <h1>📊 Profit Estimator</h1>
+                            <option value="">Choose Crop</option>
+                            <option value="Rice">Rice</option>
+                            <option value="Ragi">Ragi</option>
+                            <option value="Groundnut">Groundnut</option>
+                            <option value="Maize">Maize</option>
+                            <option value="Pulses">Pulses</option>
 
-                <p>
-                    Estimate your agricultural revenue, cultivation expenses
-                    and potential profit.
-                </p>
-
-            </div>
-
-
-            <!-- INTRODUCTION -->
-            <div class="intro-card">
-
-                <h2>Estimate Your Agricultural Profit</h2>
-
-                <p>
-                    This tool helps farmers estimate their expected income
-                    and profit by considering crop selection, cultivated
-                    land area, production, selling price and farming expenses.
-                </p>
-
-            </div>
-
-
-            <!-- FARMING DETAILS FORM -->
-            <div class="section-card">
-
-                <h2 class="section-title">
-                    Farming Information
-                </h2>
-
-                <p class="section-description">
-                    Enter the following details to calculate your estimated profit.
-                </p>
-
-
-                <form id="profitForm">
-
-                    <div class="form-grid">
-
-                        <div class="form-group">
-
-                            <label for="crop">
-                                Select Crop
-                            </label>
-
-                            <select id="crop" required>
-
-                                <option value="">Choose Crop</option>
-                                <option value="Rice">Rice</option>
-                                <option value="Ragi">Ragi</option>
-                                <option value="Groundnut">Groundnut</option>
-                                <option value="Maize">Maize</option>
-                                <option value="Pulses">Pulses</option>
-
-                            </select>
-
-                        </div>
-
-
-                        <div class="form-group">
-
-                            <label for="landSize">
-                                Land Area (Acres)
-                            </label>
-
-                            <input
-                                type="number"
-                                id="landSize"
-                                placeholder="Enter land area"
-                                min="0.01"
-                                step="any"
-                                required
-                            >
-
-                        </div>
-
-
-                        <div class="form-group">
-
-                            <label for="production">
-                                Expected Production (Quintals)
-                            </label>
-
-                            <input
-                                type="number"
-                                id="production"
-                                placeholder="Enter expected production"
-                                min="0"
-                                step="any"
-                                required
-                            >
-
-                        </div>
-
-
-                        <div class="form-group">
-
-                            <label for="price">
-                                Expected Selling Price (₹ per Quintal)
-                            </label>
-
-                            <input
-                                type="number"
-                                id="price"
-                                placeholder="Enter selling price"
-                                min="0"
-                                step="any"
-                                required
-                            >
-
-                        </div>
-
-
-                        <div class="form-group">
-
-                            <label for="cost">
-                                Total Cultivation Cost (₹)
-                            </label>
-
-                            <input
-                                type="number"
-                                id="cost"
-                                placeholder="Enter total cultivation cost"
-                                min="0"
-                                step="any"
-                                required
-                            >
-
-                        </div>
+                        </select>
 
                     </div>
 
+                    <div class="form-group">
 
-                    <button
-                        type="submit"
-                        class="calculate-button">
-                        Calculate Estimated Profit
-                    </button>
+                        <label for="landSize">Land Area (Acres)</label>
 
-                </form>
+                        <input
+                            type="number"
+                            id="landSize"
+                            min="0.01"
+                            step="any"
+                            placeholder="Enter land area"
+                            required
+                        >
 
-            </div>
+                    </div>
 
+                    <div class="form-group">
 
-            <!-- PROFIT RESULTS -->
-            <div class="section-card" id="profitResults">
+                        <label for="production">
+                            Expected Production (Quintals)
+                        </label>
 
-                <h2 class="section-title">
-                    Profit Estimation Results
-                </h2>
+                        <input
+                            type="number"
+                            id="production"
+                            min="0"
+                            step="any"
+                            placeholder="Enter production"
+                            required
+                        >
 
-                <p class="section-description">
-                    Review your estimated agricultural financial results.
-                </p>
+                    </div>
 
-                <div id="profitOutput"></div>
+                    <div class="form-group">
 
-            </div>
+                        <label for="price">
+                            Selling Price (₹ per Quintal)
+                        </label>
 
+                        <input
+                            type="number"
+                            id="price"
+                            min="0"
+                            step="any"
+                            placeholder="Enter selling price"
+                            required
+                        >
 
-            <!-- INFORMATION NOTE -->
-            <div class="information-note">
+                    </div>
 
-                <strong>Note:</strong>
-                The displayed results are estimates based on the information
-                entered. Actual revenue and profit may vary depending on
-                production, market prices, weather conditions and cultivation expenses.
+                    <div class="form-group">
 
-            </div>
+                        <label for="cost">
+                            Total Farming Cost (₹)
+                        </label>
 
-        </main>
+                        <input
+                            type="number"
+                            id="cost"
+                            min="0"
+                            step="any"
+                            placeholder="Enter total farming cost"
+                            required
+                        >
 
-    </div>
+                    </div>
 
+                </div>
 
-    <!-- JAVASCRIPT -->
-    <script src="/static/js/language.js"></script>
-    <script src="/static/js/script.js"></script>
-    <script src="/static/js/profit.js"></script>
+                <button type="submit" class="calculate-button">
+                    Calculate Farming Profit
+                </button>
+
+            </form>
+
+        </div>
+
+        <div class="section-card" id="profitResults">
+
+            <h2>Profit Analysis</h2>
+
+            <div id="profitOutput"></div>
+
+        </div>
+
+        <div class="information-note">
+
+            <strong>Note:</strong>
+
+            The displayed results are estimates based on the information
+            entered. Actual income and profit may vary depending on
+            production, market prices, weather conditions and
+            cultivation expenses.
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="/static/js/language.js"></script>
+<script src="/static/js/script.js"></script>
+<script src="/static/js/profit.js"></script>
 
 </body>
-
 </html>
